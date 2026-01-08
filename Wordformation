@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Word Formation Practice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fde8ef;
+      --card: #ffffff;
+      --text: #2a2a2a;
+      --accent: #e7a1b0;
+      --accent-soft: rgba(231,161,176,0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --success: #4caf50;
+      --error: #e53935;
+    }
+
+    body.dark {
+      --bg: #3b0f23;
+      --card: #4a162d;
+      --text: #f6e9ef;
+      --accent: #f3b6c6;
+      --accent-soft: rgba(243,182,198,0.25);
+      --shadow: 0 10px 35px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.8s ease;
+}
+
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* INTRO */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: rgba(253,232,239,0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      animation: fadeIn 1.2s ease;
+    }
+
+    body.dark #intro {
+      background: rgba(59,15,35,0.95);
+    }
+
+    .intro-box {
+      text-align: center;
+      animation: introRise 1.2s ease;
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+
+    .intro-sub {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  margin-bottom: 36px;
+}
+
+    .intro-start {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 14px 42px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5b7c7, #e7a1b0);
+  color: #fff;
+  box-shadow:
+    0 0 20px rgba(231,161,176,0.6),
+    0 10px 30px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+}
+
+.intro-start:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    0 0 30px rgba(231,161,176,0.9),
+    0 14px 40px rgba(0,0,0,0.2);
+}
+
+    /* APP */
+    .app {
+      width: 100%;
+      max-width: 420px;
+      padding: 16px;
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin: 0;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+      color: var(--text); /* ← ВОТ ЭТО */
+    }
+
+    .card {
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .phrase {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .btn {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--text);
+    }
+
+    .btn.skip {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--text);
+      opacity: 0.7;
+    }
+
+    .btn.skip:hover {
+      opacity: 1;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      min-height: 24px;
+    }
+
+    .mistakes {
+      margin-top: 20px;
+      background: var(--card);
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes introRise {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .mistakes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.mistakes.collapsed ul,
+.mistakes.collapsed #clearMistakes {
+  display: none;
+}
+
+/* ===== Right controls ===== */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.right-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ===== Errors mode button ===== */
+.error-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* ===== Theme button ===== */
+.theme-btn {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f5b7c7 50%, #c9a7f5 50%);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.theme-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Show / Hide (Mistakes) ===== */
+#toggleMistakes {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: #e7a1b0;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#toggleMistakes:hover {
+  opacity: 0.85;
+}
+
+/* ===== Errors background ===== */
+body.errors {
+  transition: background 0.8s ease;
+}
+
+body.errors:not(.dark) {
+  background: linear-gradient(135deg, #ffe6ef, #f7d6e6);
+}
+
+body.errors.dark {
+  background: linear-gradient(135deg, #3b0f23, #5a1a34);
+}
+
+/* ===== Active Errors Mode button ===== */
+.error-btn.active {
+  background: linear-gradient(135deg, #f5b7c7, #e3a1b8);
+  color: #3b0f23;
+  box-shadow:
+    0 0 12px rgba(245, 183, 199, 0.8),
+    0 0 24px rgba(245, 183, 199, 0.5);
+  transition: all 0.4s ease;
+}
+
+/* ===== Errors mode glow ===== */
+.error-btn.active {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(245,183,199,0.6),
+                0 0 20px rgba(245,183,199,0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(245,183,199,1),
+                0 0 40px rgba(245,183,199,0.7);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(245,183,199,0.6),
+                0 0 20px rgba(245,183,199,0.4);
+  }
+}
+
+
+/* В тёмной теме */
+body.dark .error-btn.active {
+  background: linear-gradient(135deg, #f3b6c6, #c98aa2);
+  color: #3b0f23;
+  box-shadow:
+    0 0 14px rgba(243, 182, 198, 0.9),
+    0 0 28px rgba(243, 182, 198, 0.6);
+}
+
+.no-mistakes {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+.no-mistakes {
+  animation: fadeIn 0.8s ease;
+}
+
+/* active Errors mode button */
+.error-btn.active {
+  background: linear-gradient(135deg, #f5b7c7, #e3a1b8);
+  color: #3b0f23;
+  box-shadow:
+    0 0 12px rgba(245,183,199,0.8),
+    0 0 24px rgba(245,183,199,0.5);
+}
+
+.streak {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 6px;
+  font-family: 'Playfair Display', serif;
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 10px;
+  margin-top: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: 0.3s;
+  color: var(--text);
+}
+
+input {
+  color: var(--text);
+  background: var(--card);
+}
+
+input::placeholder {
+  color: rgba(0,0,0,0.5);
+}
+
+body.dark input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.phrase {
+  color: var(--text);
+}
+
+
+.ghost-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.card.correct {
+  box-shadow: 0 0 30px rgba(245,183,199,0.8);
+  animation: glow 0.6s ease;
+}
+
+.card.wrong {
+  animation: shake 0.4s ease;
+}
+
+@keyframes glow {
+  from { transform: scale(0.97); }
+  to { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ===== Header layout ===== */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Left group: Score + Streak */
+.left-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Pills refinement */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Streak softer look */
+.streak {
+  opacity: 0.85;
+  font-size: 0.8rem;
+}
+
+.left-controls .pill {
+  background: var(--card);
+  color: var(--text);
+  backdrop-filter: blur(6px);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark .score-streak {
+  box-shadow: 0 0 20px rgba(243,182,198,0.15);
+}
+
+/* Score + Streak unified */
+.score-streak {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  color: var(--accent);
+}
+
+.score-streak .divider {
+  opacity: 0.4;
+}
+
+.score-streak span {
+  line-height: 1;
+}
+
+.controls,
+.left-controls,
+.right-controls {
+  align-items: center;
+}
+
+.pill,
+.theme-btn {
+  height: 42px;
+}
+
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.action-row .ghost-btn {
+  flex: 1;
+  text-align: center;
+}
+
+.theme-btn.rotating {
+  animation: spin 0.6s ease;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+body:not(.dark).errors::before {
+  background: linear-gradient(135deg, #ffe6ef, #f7d6e6);
+}
+
+body.dark.errors::before {
+  background: linear-gradient(135deg, #3b0f23, #5a1a34);
+}
+
+button.active {
+  background: linear-gradient(135deg, #ff5fa2, #b36bff);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 95, 162, 0.6);
+}
+
+.no-mistakes {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  text-align: center;
+  margin: 16px 0;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.ghost-btn,
+#toggleMistakes,
+.btn.secondary {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+/* ===== Score micro animation ===== */
+@keyframes scorePop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.score-pop {
+  animation: scorePop 0.5s ease;
+  text-shadow: 0 0 12px rgba(231,161,176,0.8);
+}
+
+/* ===== Runway background ===== */
+
+@keyframes runwayFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== Glass morphism card ===== */
+/* ===== Glass morphism card ===== */
+.card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 28px;
+  border: none;
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.45),
+    inset 0 1px 2px rgba(255,255,255,0.12);
+
+  box-shadow:
+    0 20px 40px rgba(231, 161, 176, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 30px 60px rgba(231, 161, 176, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+
+:root {
+  --bg:
+    radial-gradient(circle at 20% 20%, #ffb3d1, transparent 40%),
+    radial-gradient(circle at 80% 30%, #c9a7f5, transparent 40%),
+    linear-gradient(135deg, #fde8ef, #f6d6e3);
+}
+
+body.dark {
+  --bg:
+    radial-gradient(circle at 20% 20%, rgba(255,120,170,0.25), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(180,130,255,0.25), transparent 45%),
+    linear-gradient(135deg, #2b0f1d, #4a1630);
+}
+
+body.errors::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+body.errors:not(.dark)::before {
+  background: linear-gradient(135deg, #ffe6ef, #f7d6e6);
+  opacity: 1;
+}
+
+body.dark.errors::before {
+  background: linear-gradient(135deg, #3b0f23, #5a1a34);
+  opacity: 1;
+}
+
+body.dark .card {
+  background: rgba(90, 25, 55, 0.45);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 1px 1px rgba(255,255,255,0.15);
+}
+
+body.errors:not(.dark) .card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 20px 40px rgba(231,161,176,0.25),
+    inset 0 1px 1px rgba(255,255,255,0.7);
+}
+
+body.dark.errors .card {
+  background: rgba(90, 25, 55, 0.45);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.55),
+    inset 0 1px 1px rgba(255,255,255,0.15);
+}
+
+.card {
+  transition:
+    background 0.6s ease,
+    box-shadow 0.6s ease,
+    backdrop-filter 0.6s ease;
+}
+
+/* ===== Mobile fix for intro subtitle ===== */
+@media (max-width: 480px) {
+  .intro-sub {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    text-align: center;
+    padding: 0 16px;
+    white-space: normal;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-box">
+    <div class="intro-title">Victorka Secretarka</div>
+    <div class="intro-sub">Luxury way to master phrasal verbs</div>
+    <button class="intro-start" id="startIntro">Start</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+  <header>
+    <h1>Victorka Secretarka</h1>
+    <div class="controls">
+  <div class="left-controls">
+    <div class="pill score-streak">
+  <span id="score">Score: 0</span>
+  <span class="divider">•</span>
+  <span class="streak-text">🔥 <span id="streak">0</span> days</span>
+</div>
+  </div>
+
+  <div class="right-controls">
+    <button class="pill error-btn" id="modeToggle">Errors mode</button>
+    <button class="theme-btn" id="themeToggle"></button>
+  </div>
+</div>
+
+  </header>
+
+  <div class="card">
+    <div class="phrase" id="phrase"></div>
+    <input id="answer" placeholder="Type the verb…" />
+
+    <button class="btn" id="checkBtn">Check</button>
+<div class="action-row">
+  <button id="toggleTranslation" class="ghost-btn">Show translation</button>
+  <button id="revealVerb" class="ghost-btn">Reveal verb</button>
+</div>
+    <button class="btn skip" id="skipBtn">Skip</button>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="translation" id="translation"></div>
+  </div>
+
+  <div class="mistakes" id="mistakesBox">
+  <div class="mistakes-header">
+    <h3>Mistakes</h3>
+    <button class="pill" id="toggleMistakes">Hide</button>
+  </div>
+
+  <ul id="mistakeList"></ul>
+  <button class="btn secondary" id="clearMistakes">Clear</button>
+</div>
+
+<script>
+
+  function updateStreak() {
+  const today = new Date().toDateString();
+  const last = localStorage.getItem("lastVisit");
+  let streak = Number(localStorage.getItem("streak") || 0);
+
+  if (last !== today) {
+    if (last === new Date(Date.now() - 86400000).toDateString()) {
+      streak++;
+    } else {
+      streak = 1;
+    }
+    localStorage.setItem("streak", streak);
+    localStorage.setItem("lastVisit", today);
+  }
+
+  document.getElementById("streak").textContent = streak;
+}
+
+const intro = document.getElementById("intro");
+const app = document.getElementById("app");
+
+document.getElementById("startIntro").onclick = () => {
+  intro.style.display = "none";
+  app.style.display = "block";
+  updateStreak();   // 🔥 ВОТ ТУТ
+  load();
+};
+
+
+/* THEME */
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+const themeBtn = document.getElementById("themeToggle");
+
+themeBtn.onclick = () => {
+  themeBtn.classList.add("rotating");
+
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+
+  setTimeout(() => {
+    themeBtn.classList.remove("rotating");
+  }, 600);
+};
+
+/* TRAINING */
+const data = [
+  // 1. MAKE
+{ "verb": "make", "tail": "a fortune", "tr": "сколотить состояние" },
+{ "verb": "make", "tail": "fun of", "tr": "смеяться над (кем-то), высмеивать" },
+{ "verb": "make", "tail": "sure/certain", "tr": "убедиться, удостовериться" },
+{ "verb": "make", "tail": "a deal", "tr": "заключить сделку" },
+{ "verb": "make", "tail": "room", "tr": "подвинуться, освободить место" },
+{ "verb": "make", "tail": "a mistake", "tr": "совершить ошибку" },
+{ "verb": "make", "tail": "progress", "tr": "делать успехи" },
+{ "verb": "make", "tail": "an exception", "tr": "сделать исключение" },
+{ "verb": "make", "tail": "a suggestion", "tr": "внести предложение" },
+{ "verb": "make", "tail": "a difference", "tr": "изменить ситуацию, иметь значение" },
+{ "verb": "make", "tail": "a living", "tr": "зарабатывать на жизнь" },
+{ "verb": "make", "tail": "a promise", "tr": "дать обещание" },
+{ "verb": "make", "tail": "use of", "tr": "использовать, воспользоваться" },
+{ "verb": "make", "tail": "sense", "tr": "иметь смысл, быть понятным" },
+{ "verb": "make", "tail": "smth clear", "tr": "прояснить что-то" },
+{ "verb": "make", "tail": "a fuss", "tr": "суетиться, поднимать шум" },
+{ "verb": "make", "tail": "noise", "tr": "шуметь" },
+{ "verb": "make", "tail": "an effort", "tr": "приложить усилие" },
+{ "verb": "make", "tail": "an attempt", "tr": "сделать попытку" },
+{ "verb": "make", "tail": "up one's mind", "tr": "принять решение" },
+{ "verb": "make", "tail": "a guess", "tr": "высказать догадку" },
+{ "verb": "make", "tail": "room for", "tr": "освободить место для" },
+{ "verb": "make", "tail": "a decision", "tr": "принять решение" },
+{ "verb": "make", "tail": "a plan", "tr": "составить план" },
+{ "verb": "make", "tail": "arrangements", "tr": "договориться, организовать" },
+{ "verb": "make", "tail": "a choice", "tr": "сделать выбор" },
+{ "verb": "make", "tail": "a move", "tr": "сделать ход, пошевелиться" },
+{ "verb": "make", "tail": "a list", "tr": "составить список" },
+{ "verb": "make", "tail": "a call (to someone)", "tr": "позвонить (кому-то)" },
+{ "verb": "make", "tail": "a comment", "tr": "прокомментировать" },
+{ "verb": "make", "tail": "a statement", "tr": "сделать заявление" },
+{ "verb": "make", "tail": "a comparison", "tr": "сравнить" },
+{ "verb": "make", "tail": "an observation", "tr": "сделать замечание/наблюдение" },
+{ "verb": "make", "tail": "an excuse", "tr": "придумать отговорку" },
+{ "verb": "make", "tail": "a point", "tr": "высказать мысль/доказать что-то" },
+{ "verb": "make", "tail": "a remark", "tr": "сделать замечание" },
+{ "verb": "make", "tail": "friends (with someone)", "tr": "подружиться (с кем-то)" },
+{ "verb": "make", "tail": "peace (with someone)", "tr": "помириться (с кем-то)" },
+{ "verb": "make", "tail": "someone’s day", "tr": "сделать чей-то день" },
+{ "verb": "make", "tail": "a profit", "tr": "получить прибыль" },
+{ "verb": "make", "tail": "a name for oneself", "tr": "завоевать репутацию" },
+{ "verb": "make", "tail": "an investment", "tr": "сделать инвестицию" },
+{ "verb": "make", "tail": "a complaint", "tr": "подать жалобу" },
+{ "verb": "make", "tail": "a contribution (to something)", "tr": "внести вклад (во что-то)" },
+{ "verb": "make", "tail": "contact (with someone)", "tr": "связаться (с кем-то)" },
+{ "verb": "make", "tail": "the bed", "tr": "заправить постель" },
+{ "verb": "make", "tail": "breakfast/lunch/dinner", "tr": "приготовить завтрак/обед/ужин" },
+{ "verb": "make", "tail": "coffee/tea", "tr": "приготовить кофе/чай" },
+{ "verb": "make", "tail": "a mess", "tr": "устроить беспорядок" },
+{ "verb": "make", "tail": "an appointment", "tr": "назначить встречу" },
+{ "verb": "make", "tail": "ends meet", "tr": "сводить концы с концами" },
+{ "verb": "make", "tail": "the most of (something)", "tr": "извлечь максимум пользы" },
+{ "verb": "make", "tail": "it", "tr": "успеть, справиться" },
+{ "verb": "make", "tail": "up for (something)", "tr": "компенсировать, наверстать" },
+{ "verb": "make", "tail": "up with", "tr": "помириться с" },
+{ "verb": "make", "tail": "time (for something or someone)", "tr": "выделить время" },
+{ "verb": "make", "tail": "out (understand)", "tr": "разобрать, понять" },
+// 2. DO
+{ "verb": "do", "tail": "your best", "tr": "сделать все возможное" },
+{ "verb": "do", "tail": "puzzles", "tr": "разгадывать головоломки" },
+{ "verb": "do", "tail": "chores", "tr": "заниматься домашними делами" },
+{ "verb": "do", "tail": "a favor", "tr": "оказать услугу" },
+{ "verb": "do", "tail": "homework", "tr": "делать домашнее задание" },
+{ "verb": "do", "tail": "business", "tr": "вести дела" },
+{ "verb": "do", "tail": "the dishes", "tr": "мыть посуду" },
+{ "verb": "do", "tail": "research", "tr": "проводить исследование" },
+{ "verb": "do", "tail": "harm", "tr": "причинять вред" },
+{ "verb": "do", "tail": "wonders", "tr": "творить чудеса" },
+{ "verb": "do", "tail": "your hair / nails / makeup", "tr": "делать прическу / маникюр / макияж" },
+{ "verb": "do", "tail": "exercise / yoga / sports", "tr": "заниматься спортом / йогой" },
+{ "verb": "do", "tail": "damage", "tr": "причинять ущерб" },
+{ "verb": "do", "tail": "well / badly (in an exam, at work)", "tr": "справиться хорошо / плохо" },
+{ "verb": "do", "tail": "your duty", "tr": "исполнять свой долг" },
+{ "verb": "do", "tail": "your job", "tr": "выполнять свою работу" },
+{ "verb": "do", "tail": "the gardening", "tr": "заниматься садоводством" },
+// 3. TAKE
+{ "verb": "take", "tail": "a break", "tr": "сделать перерыв" },
+{ "verb": "take", "tail": "your time", "tr": "не торопиться" },
+{ "verb": "take", "tail": "a breath", "tr": "сделать вдох" },
+{ "verb": "take", "tail": "turns", "tr": "делать по очереди" },
+{ "verb": "take", "tail": "a chance", "tr": "рискнуть" },
+{ "verb": "take", "tail": "a photo", "tr": "сфотографировать" },
+{ "verb": "take", "tail": "responsibility", "tr": "взять на себя ответственность" },
+{ "verb": "take", "tail": "notes", "tr": "делать заметки" },
+{ "verb": "take", "tail": "a risk", "tr": "рисковать" },
+{ "verb": "take", "tail": "action", "tr": "принять меры" },
+{ "verb": "take", "tail": "into consideration", "tr": "принять во внимание" },
+{ "verb": "take", "tail": "part (in something)", "tr": "принимать участие" },
+{ "verb": "take", "tail": "care (of someone/something)", "tr": "заботиться (о ком-то/чем-то)" },
+{ "verb": "take", "tail": "advantage (of)", "tr": "воспользоваться" },
+{ "verb": "take", "tail": "place (happen)", "tr": "состояться, произойти" },
+{ "verb": "take", "tail": "a seat", "tr": "сесть" },
+{ "verb": "take", "tail": "charge (of something)", "tr": "взять на себя руководство" },
+{ "verb": "take", "tail": "control (of something)", "tr": "взять под контроль" },
+{ "verb": "take", "tail": "effect", "tr": "вступить в силу" },
+{ "verb": "take", "tail": "pride (in something)", "tr": "гордиться (чем-то)" },
+{ "verb": "take", "tail": "measures (to do something)", "tr": "принять меры" },
+{ "verb": "take", "tail": "medicine", "tr": "принять лекарство" },
+{ "verb": "take", "tail": "a test / exam", "tr": "сдавать тест / экзамен" },
+{ "verb": "take", "tail": "a shower / bath", "tr": "принять душ / ванну" },
+{ "verb": "take", "tail": "a taxi / bus / train", "tr": "взять такси / сесть на автобус / поезд" },
+{ "verb": "take", "tail": "it easy", "tr": "расслабиться, не волноваться" },
+{ "verb": "take", "tail": "the lead", "tr": "возглавить, быть лидером" },
+{ "verb": "take", "tail": "notice (of something)", "tr": "обратить внимание" },
+{ "verb": "take", "tail": "up (a hobby)", "tr": "начать (заниматься хобби)" },
+// 4. GET
+{ "verb": "get", "tail": "(passport) renewed", "tr": "обновить (паспорт)" },
+{ "verb": "get", "tail": "the impression", "tr": "сложиться впечатление" },
+{ "verb": "get", "tail": "ready", "tr": "приготовиться" },
+{ "verb": "get", "tail": "a job", "tr": "получить работу" },
+{ "verb": "get", "tail": "lost", "tr": "потеряться" },
+{ "verb": "get", "tail": "angry", "tr": "рассердиться" },
+{ "verb": "get", "tail": "permission", "tr": "получить разрешение" },
+{ "verb": "get", "tail": "married", "tr": "пожениться, выйти замуж" },
+{ "verb": "get", "tail": "started", "tr": "начать" },
+{ "verb": "get", "tail": "better", "tr": "поправиться, стать лучше" },
+{ "verb": "get", "tail": "dressed / undressed", "tr": "одеться / раздеться" },
+{ "verb": "get", "tail": "the message", "tr": "понять суть" },
+{ "verb": "get", "tail": "the job done", "tr": "завершить работу" },
+{ "verb": "get", "tail": "rid of (something)", "tr": "избавиться от (чего-то)" },
+{ "verb": "get", "tail": "along (with someone)", "tr": "ладить (с кем-то)" },
+{ "verb": "get", "tail": "over (an illness, breakup)", "tr": "преодолеть, оправиться" },
+{ "verb": "get", "tail": "through (a hard time)", "tr": "пережить, пройти через (трудное время)" },
+{ "verb": "get", "tail": "used to (something)", "tr": "привыкнуть (к чему-то)" },
+{ "verb": "get", "tail": "in touch (with someone)", "tr": "связаться (с кем-то)" },
+{ "verb": "get", "tail": "away (escape or go on vacation)", "tr": "сбежать, уехать (в отпуск)" },
+{ "verb": "get", "tail": "cold feet (lose courage)", "tr": "струсить, передумать" },
+{ "verb": "get", "tail": "one’s way", "tr": "добиться своего" },
+// 5. CALL
+{ "verb": "call", "tail": "(someone)", "tr": "позвонить (кому-то)" },
+{ "verb": "call", "tail": "off (a meeting)", "tr": "отменить (встречу)" },
+{ "verb": "call", "tail": "attention to", "tr": "привлечь внимание к" },
+{ "verb": "call", "tail": "a taxi", "tr": "вызвать такси" },
+{ "verb": "call", "tail": "it a day", "tr": "закругляться, закончить работу" },
+{ "verb": "call", "tail": "the police", "tr": "вызвать полицию" },
+{ "verb": "call", "tail": "for help", "tr": "звать на помощь" },
+{ "verb": "call", "tail": "a truce", "tr": "объявить перемирие" },
+{ "verb": "call", "tail": "into question", "tr": "ставить под сомнение" },
+{ "verb": "call", "tail": "the shots", "tr": "командовать, принимать решения" },
+{ "verb": "call", "tail": "someone names", "tr": "обзывать кого-то" },
+// 6. GIVE
+{ "verb": "give", "tail": "(clothes) to charity", "tr": "отдать (одежду) на благотворительность" },
+{ "verb": "give", "tail": "a hand", "tr": "помо��ь" },
+{ "verb": "give", "tail": "advice", "tr": "дать совет" },
+{ "verb": "give", "tail": "a speech", "tr": "произнести речь" },
+{ "verb": "give", "tail": "permission", "tr": "дать разрешение" },
+{ "verb": "give", "tail": "a warning", "tr": "предупредить" },
+{ "verb": "give", "tail": "an example", "tr": "привести пример" },
+{ "verb": "give", "tail": "credit", "tr": "отдать должное" },
+{ "verb": "give", "tail": "birth", "tr": "родить" },
+{ "verb": "give", "tail": "a hug", "tr": "обнять" },
+{ "verb": "give", "tail": "up (quit doing something)", "tr": "бросить, сдаться" },
+{ "verb": "give", "tail": "in (surrender)", "tr": "уступить, сдаться" },
+{ "verb": "give", "tail": "out (distribute)", "tr": "раздавать" },
+{ "verb": "give", "tail": "away (as a gift / reveal a secret)", "tr": "отдать (в подарок) / выдать (секрет)" },
+{ "verb": "give", "tail": "thought to (something)", "tr": "подумать о (чем-то)" },
+{ "verb": "give", "tail": "rise to (cause)", "tr": "привести к, послужить причиной" },
+{ "verb": "give", "tail": "someone a lift / ride", "tr": "подвезти кого-то" },
+{ "verb": "give", "tail": "someone a call / ring", "tr": "позвонить кому-то" },
+{ "verb": "give", "tail": "notice (resign from a job)", "tr": "подать заявление об увольнении" },
+{ "verb": "give", "tail": "feedback", "tr": "дать обратную связь" },
+{ "verb": "give", "tail": "it a try / go / shot", "tr": "попробовать" },
+{ "verb": "give", "tail": "a warm welcome", "tr": "тепло приветствовать" },
+// 7. LOOK
+{ "verb": "look", "tail": "after (a cat)", "tr": "присматривать за (кошкой)" },
+{ "verb": "look", "tail": "up to (someone)", "tr": "восхищаться (кем-то), уважать" },
+{ "verb": "look", "tail": "forward to", "tr": "с нетерпением ждать" },
+{ "verb": "look", "tail": "into (investigate)", "tr": "расследовать" },
+{ "verb": "look", "tail": "out for", "tr": "высматривать, остерегаться" },
+{ "verb": "look", "tail": "down on", "tr": "смотреть свысока" },
+{ "verb": "look", "tail": "through", "tr": "просмотреть, пролистать" },
+{ "verb": "look", "tail": "around", "tr": "осмотреться" },
+{ "verb": "look", "tail": "back (on the past)", "tr": "оглядываться назад (в прошлое)" },
+{ "verb": "look", "tail": "up (a word / information)", "tr": "искать (слово / информацию)" },
+// 8. BREAK
+{ "verb": "break", "tail": "the news", "tr": "сообщить (плохую) новость" },
+{ "verb": "break", "tail": "into laughter", "tr": "рассмеяться" },
+{ "verb": "break", "tail": "a habit", "tr": "отказаться от привычки" },
+{ "verb": "break", "tail": "a record", "tr": "побить рекорд" },
+{ "verb": "break", "tail": "the ice", "tr": "сломать лед, разрядить обстановку" },
+{ "verb": "break", "tail": "the rules", "tr": "нарушать правила" },
+{ "verb": "break", "tail": "free", "tr": "вырваться на свободу" },
+{ "verb": "break", "tail": "even", "tr": "выйти в ноль, окупить расходы" },
+{ "verb": "break", "tail": "down", "tr": "сломаться, подвести" },
+{ "verb": "break", "tail": "someone’s heart", "tr": "разбить чье-то сердце" },
+{ "verb": "break", "tail": "up (with someone)", "tr": "расстаться (с кем-то)" },
+{ "verb": "break", "tail": "the silence", "tr": "нарушить тишину" },
+{ "verb": "break", "tail": "the bank (cost a lot)", "tr": "влететь в копеечку, разорить" },
+{ "verb": "break", "tail": "one’s promise", "tr": "нарушить обещание" },
+{ "verb": "break", "tail": "new ground (innovate)", "tr": "открывать новые горизонты" },
+{ "verb": "break", "tail": "through (achieve success after difficulty)", "tr": "прорваться, добиться успеха" },
+// 9. FALL
+{ "verb": "fall", "tail": "into disrepair", "tr": "прийти в негодность" },
+{ "verb": "fall", "tail": "asleep", "tr": "заснуть" },
+{ "verb": "fall", "tail": "in love", "tr": "влюбиться" },
+{ "verb": "fall", "tail": "behind", "tr": "отставать" },
+{ "verb": "fall", "tail": "apart", "tr": "развалиться, распасться" },
+{ "verb": "fall", "tail": "silent", "tr": "замолчать" },
+{ "verb": "fall", "tail": "for a trick", "tr": "попасться на уловку" },
+{ "verb": "fall", "tail": "ill", "tr": "заболеть" },
+{ "verb": "fall", "tail": "short", "tr": "не оправдать ожиданий, не хватать" },
+{ "verb": "fall", "tail": "out (with someone)", "tr": "поссориться (с кем-то)" },
+{ "verb": "fall", "tail": "apart at the seams (collapse emotionally or physically)", "tr":
+"распадаться по швам (потерять контроль над собой)" },
+{ "verb": "fall", "tail": "back on (use as a backup)", "tr": "полагаться на (что-то в качестве запасного варианта)" },
+{ "verb": "fall", "tail": "behind schedule", "tr": "отставать от графика" },
+{ "verb": "fall", "tail": "flat (fail to impress)", "tr": "провалиться, не произвести впечатления" },
+{ "verb": "fall", "tail": "off (decrease)", "tr": "уменьшаться, падать" },
+{ "verb": "fall", "tail": "prey (to something)", "tr": "стать жертвой (чего-то)" },
+{ "verb": "fall", "tail": "under (a category / influence)", "tr": "попадать под (категорию / влияние)" },
+{ "verb": "fall", "tail": "into place (start to make sense)", "tr": "встать на свои места (стать понятным)" },
+{ "verb": "fall", "tail": "from grace", "tr": "потерять расположение" },
+// ... (file continues with many more entries and logic)
